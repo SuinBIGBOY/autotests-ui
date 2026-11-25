@@ -32,29 +32,32 @@ class Settings(BaseSettings):
     videos_dir: DirectoryPath
     allure_results_dir: DirectoryPath
     tracing_dir: DirectoryPath
-    browser_state_file: FilePath
+    browser_state_dir: DirectoryPath
 
     def get_base_url(self) -> str:
         return f"{self.app_url}/"
+
+    def get_browser_state_file(self, worker_id: str) -> Path:
+        return self.browser_state_dir.joinpath(f"browser-state-{worker_id}.json")
 
     @classmethod
     def initialize(cls) -> Self:
         videos_dir = Path("./videos")
         tracing_dir = Path("./tracing")
-        browser_state_file = Path("browser-state.json")
+        browser_state_dir = Path("./browser-state")
         allure_results_dir = Path("./allure-results")
 
         allure_results_dir.mkdir(exist_ok=True)
         videos_dir.mkdir(exist_ok=True)
         tracing_dir.mkdir(exist_ok=True)
-        browser_state_file.touch(exist_ok=True)
+        browser_state_dir.mkdir(exist_ok=True)
 
         # noinspection PyArgumentList
         return cls(
             videos_dir=videos_dir,
             tracing_dir=tracing_dir,
             allure_results_dir=allure_results_dir,
-            browser_state_file=browser_state_file,
+            browser_state_dir=browser_state_dir
         )
 
 settings = Settings.initialize()

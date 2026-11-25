@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import allure
 from playwright.sync_api import Page, Playwright
 from typing import Generator
@@ -9,7 +11,7 @@ def initialize_playwright_page(
         playwright: Playwright,
         test_name: str,
         browser_type: Browser,
-        storage_state: str | None = None,
+        storage_state: str | Path | None = None
 ) -> Generator[Page, None, None]:
 
     browser = playwright[browser_type].launch(headless=settings.headless)

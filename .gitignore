@@ -15,4 +15,6 @@ allure-report
 videos
 tracing
 
+browser-state/
+
 .env
